@@ -1,0 +1,8 @@
+# 설치된 도구들 (npm install 로 다시 받을 수 있음)
+node_modules/
+
+# 만들어진 exe (GitHub Releases 에 따로 올림)
+dist/
+
+# Canva 원본 그림 (최종 아이콘은 build/icon.png)
+build/icon-canva*.png

@@ -1,0 +1,10 @@
+// 화면(app.js)이 창(main.js)에 신호를 보낼 수 있게 해 주는 안전한 통로
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('sidebar', {
+  expand: (height) => ipcRenderer.send('expand', height),
+  collapse: () => ipcRenderer.send('collapse'),
+  setFocusable: (focusable) => ipcRenderer.send('set-focusable', focusable),
+  quit: () => ipcRenderer.send('quit'),
+  onPeek: (callback) => ipcRenderer.on('peek', () => callback()),
+});

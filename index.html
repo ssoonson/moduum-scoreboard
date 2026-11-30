@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>모둠 점수판</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="collapsed">
+  <!-- 접혔을 때 보이는 손잡이 -->
+  <div id="handle"><span>◀</span></div>
+
+  <!-- 펼쳤을 때 보이는 점수판 -->
+  <div id="panel">
+    <header>
+      <span class="title">🏆 모둠 점수판</span>
+      <button id="editBtn" class="icon" title="모둠 편집 (삭제)">⚙</button>
+      <button id="closeBtn" class="icon" title="앱 종료">✕</button>
+    </header>
+    <ul id="groups"></ul>
+    <footer>
+      <button id="addBtn">+ 모둠 추가</button>
+      <button id="resetBtn">전체 초기화</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
