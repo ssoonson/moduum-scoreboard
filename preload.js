@@ -6,5 +6,8 @@ contextBridge.exposeInMainWorld('sidebar', {
   collapse: () => ipcRenderer.send('collapse'),
   setFocusable: (focusable) => ipcRenderer.send('set-focusable', focusable),
   quit: () => ipcRenderer.send('quit'),
+  getMonitor: () => ipcRenderer.invoke('get-monitor'),
+  setMonitor: (which) => ipcRenderer.send('set-monitor', which),
+  onMonitorState: (callback) => ipcRenderer.on('monitor-state', (_e, state) => callback(state)),
   onPeek: (callback) => ipcRenderer.on('peek', () => callback()),
 });

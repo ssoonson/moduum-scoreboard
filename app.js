@@ -17,6 +17,7 @@ const COLLAPSE_DELAY = 0; // 마우스가 나간 뒤 접히기까지 (밀리초,
 const body = document.body;
 const listEl = document.getElementById('groups');
 const editBtn = document.getElementById('editBtn');
+const monitorBtn = document.getElementById('monitorBtn');
 const closeBtn = document.getElementById('closeBtn');
 const addBtn = document.getElementById('addBtn');
 const resetBtn = document.getElementById('resetBtn');
@@ -322,6 +323,31 @@ confirmButton(resetBtn, '전체 초기화', '한 번 더 누르면 초기화', (
 confirmButton(closeBtn, '✕', '종료?', () => window.sidebar.quit());
 
 editBtn.addEventListener('click', () => { editMode = !editMode; render(); });
+
+// ---------- 띄울 모니터 고르기 (주모니터 ↔ 보조모니터) ----------
+let monitorState = { monitor: 'primary', hasSecondary: false };
+function showMonitorState(state) {
+  monitorState = state;
+  const onSecondary = state.monitor === 'secondary' && state.hasSecondary;
+  monitorBtn.textContent = onSecondary ? '🖥 보조' : '🖥 주';
+  monitorBtn.disabled = !state.hasSecondary && state.monitor === 'primary';
+  if (!state.hasSecondary) {
+    monitorBtn.title = state.monitor === 'secondary'
+      ? '보조모니터가 연결되어 있지 않아 주모니터에 표시 중 (클릭: 주모니터로 고정)'
+      : '보조모니터가 연결되어 있지 않아요';
+  } else {
+    monitorBtn.title = onSecondary
+      ? '지금: 보조모니터 (클릭하면 주모니터로 옮김)'
+      : '지금: 주모니터 (클릭하면 보조모니터로 옮김)';
+  }
+}
+monitorBtn.addEventListener('click', () => {
+  const next = monitorState.monitor === 'secondary' ? 'primary' : 'secondary';
+  if (next === 'secondary' && !monitorState.hasSecondary) return;
+  window.sidebar.setMonitor(next);
+});
+window.sidebar.onMonitorState(showMonitorState);
+window.sidebar.getMonitor().then(showMonitorState);
 addBtn.addEventListener('click', addGroup);
 
 // ---------- 펼치기 / 접기 ----------

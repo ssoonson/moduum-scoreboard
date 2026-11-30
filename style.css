@@ -68,6 +68,8 @@ button.icon {
 }
 button.icon:hover { background: rgba(255, 255, 255, 0.35); }
 button.icon.active { background: #fff; color: #ff5e7e; }
+button.icon.monitor { width: auto; padding: 0 8px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+button.icon.monitor:disabled { opacity: 0.5; cursor: default; }
 #closeBtn.confirm { background: #c62828; width: auto; padding: 0 8px; font-size: 13px; }
 
 /* ---------- 모둠 목록 ---------- */
